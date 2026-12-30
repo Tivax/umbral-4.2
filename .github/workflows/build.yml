@@ -15,6 +15,8 @@ jobs:
         with:
           gradle-version: 8.8
       - run: unzip -o '*.zip'
+      - run: |
+          sed -i "/^repositories {/a\    maven { url = 'https://maven.minecraftforge.net/' }" umbral/build.gradle
       - run: gradle build --no-daemon
         working-directory: umbral
       - uses: actions/upload-artifact@v4
